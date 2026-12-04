@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex.dev | Student Portfolio</title>
+
+<style>
+/* ==================================================
+   GLOBAL SETTINGS
+================================================== */
+
+•⁠  ⁠{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #6955e8;
+    --primary-dark: #5140c7;
+    --text: #252943;
+    --light-bg: #f5f6ff;
+    --white: #ffffff;
+    --purple-bg: #e9eaff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   NAVBAR
+================================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.25rem 8%;
+
+    background: var(--white);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.06);
+}
+
+.navbar h2 {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+
+    font-weight: bold;
+
+    position: relative;
+
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 0.15rem;
+
+    bottom: -0.35rem;
+    left: 0;
+
+    background: var(--primary);
+
+    transition: 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero {
+    min-height: 85vh;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 4rem;
+
+    padding: 6rem 10%;
+
+    background:
+        linear-gradient(
+            120deg,
+            #e5e8ff,
+            #f2eaff
+        );
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.welcome-text {
+    color: var(--primary);
+
+    font-weight: bold;
+
+    letter-spacing: 0.15rem;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+
+    line-height: 1.15;
+
+    margin: 1rem 0;
+}
+
+.hero-content > p {
+    max-width: 40rem;
+
+    margin-bottom: 1.2rem;
+}
+
+
+/* Animated developer text */
+
+.developer-text {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+
+    margin-bottom: 1.2rem;
+}
+
+.developer-text span {
+    color: var(--primary);
+
+    animation: colorChange 3s infinite alternate;
+}
+
+
+/* ==================================================
+   ANIMATION
+================================================== */
+
+@keyframes colorChange {
+
+    0% {
+        color: #6955e8;
+    }
+
+    50% {
+        color: #e85d9e;
+    }
+
+    100% {
+        color: #4d9de0;
+    }
+
+}
+
+
+/* Hero Image */
+
+.hero-image {
+    flex: 1;
+
+    max-width: 25rem;
+
+    text-align: center;
+
+    background: var(--white);
+
+    padding: 3rem 2rem;
+
+    border-radius: 1.5rem;
+
+    box-shadow:
+        0 1rem 2.5rem rgba(0, 0, 0, 0.08);
+
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.profile-icon {
+    font-size: 7rem;
+
+    margin-bottom: 0.5rem;
+}
+
+.hero-image h3 {
+    font-size: 1.5rem;
+}
+
+.hero-image p {
+    color: #666;
+}
+
+
+/* Floating animation */
+
+@keyframes floatImage {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-0.7rem);
+    }
+
+}
+
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.hero-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-top: 1rem;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 0.8rem 1.5rem;
+
+    background: var(--primary);
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 0.5rem;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-0.2rem);
+
+    box-shadow:
+        0 0.6rem 1.2rem rgba(105, 85, 232, 0.3);
+}
+
+.secondary {
+    background: white;
+
+    color: var(--primary);
+
+    border: 0.1rem solid var(--primary);
+}
+
+.secondary:hover {
+    color: white;
+}
+
+
+/* ==================================================
+   COMMON SECTION
+================================================== */
+
+.section {
+    padding: 5rem 10%;
+
+    text-align: center;
+}
+
+.section h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+
+    margin-bottom: 0.8rem;
+}
+
+.section-subtitle {
+    color: #666;
+
+    max-width: 45rem;
+
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   FLEXBOX CARDS
+================================================== */
+
+.cards {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    flex-wrap: wrap;
+
+    gap: 1.5rem;
+
+    margin-top: 2rem;
+}
+
+.card {
+    flex: 1 1 15rem;
+
+    max-width: 20rem;
+
+    background: var(--white);
+
+    padding: 2rem 1.5rem;
+
+    border-radius: 1rem;
+
+    box-shadow:
+        0 0.4rem 1.2rem rgba(0, 0, 0, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-0.7rem);
+
+    box-shadow:
+        0 1rem 2rem rgba(0, 0, 0, 0.12);
+}
+
+.card-icon {
+    font-size: 2.8rem;
+
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    margin: 0.7rem 0;
+}
+
+.card p {
+    margin-bottom: 1rem;
+}
+
+.card a {
+    color: var(--primary);
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   ABOUT
+================================================== */
+
+.about {
+    background: var(--purple-bg);
+}
+
+.about-content {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 2rem;
+
+    text-align: left;
+
+    margin-top: 2rem;
+}
+
+.about-box {
+    flex: 1;
+
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: 1rem;
+
+    box-shadow:
+        0 0.4rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+.about-box h3 {
+    color: var(--primary);
+
+    margin-bottom: 0.8rem;
+
+    margin-top: 1rem;
+}
+
+.about-box h3:first-child {
+    margin-top: 0;
+}
+
+.hobbies p {
+    margin-bottom: 0.3rem;
+}
+
+
+/* ==================================================
+   SKILLS
+================================================== */
+
+.skill {
+    background: #f0edff;
+}
+
+.skills-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 1.5rem;
+
+    margin-top: 2rem;
+}
+
+.skill-card {
+    max-width: none;
+}
+
+
+/* Skill progress bar */
+
+.skill-bar {
+    width: 100%;
+
+    height: 0.5rem;
+
+    background: #ddd;
+
+    border-radius: 1rem;
+
+    margin: 1rem 0 0.5rem;
+
+    overflow: hidden;
+}
+
+.skill-bar span {
+    display: block;
+
+    height: 100%;
+
+    background: var(--primary);
+
+    border-radius: inherit;
+
+    animation: skillFill 1.5s ease;
+}
+
+@keyframes skillFill {
+
+    from {
+        width: 0;
+    }
+
+}
+
+
+/* ==================================================
+   PROJECTS
+================================================== */
+
+.projects .card {
+    border-top: 0.25rem solid var(--primary);
+}
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 2rem;
+
+    margin-top: 2rem;
+}
+
+.project-card {
+    max-width: none;
+
+    text-align: left;
+
+    position: relative;
+}
+
+.project-number {
+    display: block;
+
+    color: var(--primary);
+
+    font-size: 0.8rem;
+
+    font-weight: bold;
+
+    letter-spacing: 0.1rem;
+
+    margin-bottom: 0.5rem;
+}
+
+.project-card:hover {
+    transform: translateY(-0.7rem) scale(1.01);
+}
+
+
+/* ==================================================
+   ACHIEVEMENTS
+================================================== */
+
+.achievements {
+    background: var(--purple-bg);
+}
+
+.achievement-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 1.5rem;
+
+    margin-top: 2rem;
+}
+
+.achievement-grid .card {
+    max-width: none;
+}
+
+
+/* ==================================================
+   CONTACT
+================================================== */
+
+.contact {
+    background: #e9eaff;
+}
+
+.contact-content {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 2rem;
+
+    text-align: left;
+
+    margin-top: 2rem;
+}
+
+.contact-info,
+.contact form {
+
+    flex: 1;
+
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: 1rem;
+
+    box-shadow:
+        0 0.4rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+.contact-info h3 {
+    color: var(--primary);
+
+    margin-bottom: 1rem;
+}
+
+.contact-info p {
+    margin-bottom: 0.7rem;
+}
+
+
+/* Form */
+
+.contact form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+input,
+textarea {
+
+    width: 100%;
+
+    padding: 0.8rem;
+
+    border: 0.1rem solid #ddd;
+
+    border-radius: 0.5rem;
+
+    font-size: 1rem;
+
+    font-family: Arial, sans-serif;
+
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0.3rem rgba(105, 85, 232, 0.2);
+}
+
+textarea {
+
+    min-height: 8rem;
+
+    resize: vertical;
+}
+
+button {
+
+    padding: 0.85rem;
+
+    background: var(--primary);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 0.5rem;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-0.15rem);
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer {
+
+    text-align: center;
+
+    padding: 2.5rem 1rem;
+
+    background: var(--text);
+
+    color: white;
+}
+
+footer h2 {
+    color: #a99aff;
+
+    margin-bottom: 0.5rem;
+}
+
+footer a {
+
+    display: inline-block;
+
+    margin-top: 1rem;
+
+    color: #c9c0ff;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: white;
+
+    transform: translateY(-0.2rem);
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .hero {
+        padding: 5rem 7%;
+    }
+
+    .skills-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .achievement-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 1rem;
+
+        text-align: center;
+    }
+
+    nav {
+
+        justify-content: center;
+
+        gap: 0.8rem;
+    }
+
+
+    /* Hero becomes vertical */
+
+    .hero {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 4rem 7%;
+
+        min-height: auto;
+    }
+
+    .hero-content {
+
+        width: 100%;
+    }
+
+    .hero-content h1 {
+
+        font-size: 2.3rem;
+    }
+
+    .hero-buttons {
+
+        justify-content: center;
+    }
+
+    .hero-image {
+
+        width: 100%;
+
+        max-width: 22rem;
+    }
+
+
+    /* About becomes vertical */
+
+    .about-content {
+
+        flex-direction: column;
+    }
+
+
+    /* Skills become one column */
+
+    .skills-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Projects become one column */
+
+    .project-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Achievements become one column */
+
+    .achievement-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Contact becomes vertical */
+
+    .contact-content {
+
+        flex-direction: column;
+    }
+
+
+    .section {
+
+        padding: 4rem 7%;
+    }
+
+}
+
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+
+    nav a {
+
+        font-size: 0.85rem;
+    }
+
+    .hero-content h1 {
+
+        font-size: 2rem;
+    }
+
+    .profile-icon {
+
+        font-size: 5rem;
+    }
+
+    .section {
+
+        padding: 3.5rem 5%;
+    }
+
+    .card {
+
+        padding: 1.5rem 1rem;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aayush.dev | Student Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <h2>Aayush.dev</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome-text">HELLO, WORLD! 👋</p>
+
+            <h1>
+                I'm Aayush Singh Rawat,
+                <br>
+                A Student Developer.
+            </h1>
+
+            <h2 class="developer-text">
+                Future
+                <span>Full Stack Developer</span>
+            </h2>
+
+            <p>
+                I love coding, designing websites, exploring technology,
+                and turning creative ideas into real projects.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn">
+                    View My Projects ↗️
+                </a>
+
+                <a href="#about" class="btn secondary">
+                    About Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="profile-icon">
+                👨‍💻
+            </div>
+
+            <h3>Future Coder ✨</h3>
+
+            <p>
+                Learning • Creating • Improving
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= WELCOME ================= -->
+
+    <section class="section">
+
+        <h2>Welcome to My Portfolio</h2>
+
+        <p>
+            Here's a little look at what I learn and create.
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">🎓</div>
+
+                <h3>My Story</h3>
+
+                <p>
+                    Discover my interests, education and goals.
+                </p>
+
+                <a href="#about">
+                    Know Me →
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">💻</div>
+
+                <h3>My Work</h3>
+
+                <p>
+                    Explore websites, games and creative projects.
+                </p>
+
+                <a href="#projects">
+                    Explore →
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🏆</div>
+
+                <h3>Achievements</h3>
+
+                <p>
+                    See my learning milestones and accomplishments.
+                </p>
+
+                <a href="#achievements">
+                    View More →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="section about" id="about">
+
+        <h2>About Me 👋</h2>
+
+        <p class="section-subtitle">
+            A little more about me, my interests and what I am learning.
+        </p>
+
+
+        <div class="about-content">
+
+            <div class="about-box">
+
+                <h3>My Story</h3>
+
+                <p>
+                    Hi! I'm Aayush Singh Rawat, a curious student who loves
+                    discovering how technology works. I started learning
+                    coding because I wanted to create my own websites
+                    and games.
+                </p>
+
+
+                <h3>My Hobbies</h3>
+
+                <div class="hobbies">
+
+                    <p>📚 Reading books</p>
+                    <p>🎨 Drawing and designing</p>
+                    <p>💻 Coding websites and games</p>
+                    <p>⚽ Playing outdoor games</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-box">
+
+                <h3>Quick Facts</h3>
+
+                <p>🎓 Course: CSE AI/ML</p>
+
+                <p>📍 City: GURGAON</p>
+
+                <p>💡 Interest: Technology</p>
+
+                <p>🚀 Dream: TO BUILD A GAME</p>
+
+                <p>🌱 Currently: Learning CSS</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SKILLS ================= -->
+
+    <section class="section skill" id="skills">
+
+        <h2>My Skills 🚀</h2>
+
+        <p class="section-subtitle">
+            Technologies and abilities I am currently developing.
+        </p>
+
+
+        <div class="skills-grid">
+
+            <div class="card skill-card">
+
+                <div class="card-icon">🌐</div>
+
+                <h3>HTML</h3>
+
+                <p>
+                    Building website structures.
+                </p>
+
+                <div class="skill-bar">
+                    <span style="width: 85%;"></span>
+                </div>
+
+                <b>85%</b>
+
+            </div>
+
+
+            <div class="card skill-card">
+
+                <div class="card-icon">🎨</div>
+
+                <h3>CSS</h3>
+
+                <p>
+                    Adding colors and visual effects.
+                </p>
+
+                <div class="skill-bar">
+                    <span style="width: 65%;"></span>
+                </div>
+
+                <b>65%</b>
+
+            </div>
+
+
+            <div class="card skill-card">
+
+                <div class="card-icon">📐</div>
+
+                <h3>Flexbox</h3>
+
+                <p>
+                    Arranging elements using flexible layouts.
+                </p>
+
+                <div class="skill-bar">
+                    <span style="width: 45%;"></span>
+                </div>
+
+                <b>45%</b>
+
+            </div>
+
+
+            <div class="card skill-card">
+
+                <div class="card-icon">🧠</div>
+
+                <h3>Problem Solving</h3>
+
+                <p>
+                    Breaking problems into smaller steps.
+                </p>
+
+                <div class="skill-bar">
+                    <span style="width: 70%;"></span>
+                </div>
+
+                <b>70%</b>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section class="section projects" id="projects">
+
+        <h2>My Projects 💻</h2>
+
+        <p class="section-subtitle">
+            Some projects and ideas I have worked on.
+        </p>
+
+
+        <!-- CSS GRID -->
+
+        <div class="project-grid">
+
+            <div class="card project-card">
+
+                <div class="card-icon">🌐</div>
+
+                <span class="project-number">
+                    PROJECT 01
+                </span>
+
+                <h3>Personal Website</h3>
+
+                <p>
+                    A personal website to introduce myself.
+                </p>
+
+                <b>HTML | CSS</b>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <div class="card-icon">🎮</div>
+
+                <span class="project-number">
+                    PROJECT 02
+                </span>
+
+                <h3>Fun Quiz</h3>
+
+                <p>
+                    A quiz about science and technology.
+                </p>
+
+                <b>Design | Logic</b>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <div class="card-icon">🌱</div>
+
+                <span class="project-number">
+                    PROJECT 03
+                </span>
+
+                <h3>Go Green</h3>
+
+                <p>
+                    A website sharing environmental ideas.
+                </p>
+
+                <b>HTML | Flexbox</b>
+
+            </div>
+
+
+            <div class="card project-card">
+
+                <div class="card-icon">💰</div>
+
+                <span class="project-number">
+                    PROJECT 04
+                </span>
+
+                <h3>Budget Planner</h3>
+
+                <p>
+                    A design concept for student budgeting.
+                </p>
+
+                <b>UI Design | CSS</b>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+
+    <section class="section achievements" id="achievements">
+
+        <h2>My Achievements 🏆</h2>
+
+        <p class="section-subtitle">
+            My learning milestones and accomplishments.
+        </p>
+
+
+        <div class="achievement-grid">
+
+            <div class="card">
+
+                <div class="card-icon">🌐</div>
+
+                <h3>First Website</h3>
+
+                <p>
+                    Created my first webpage using HTML and CSS.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">💻</div>
+
+                <h3>Coding Challenges</h3>
+
+                <p>
+                    Practised logical thinking by solving problems.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🎨</div>
+
+                <h3>Portfolio Design</h3>
+
+                <p>
+                    Learned to arrange content using Flexbox.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="section contact" id="contact">
+
+        <h2>Let's Connect! ✉️</h2>
+
+        <p class="section-subtitle">
+            Feel free to connect with me for creative project ideas.
+        </p>
+
+
+        <div class="contact-content">
+
+            <div class="contact-info">
+
+                <h3>Get in Touch</h3>
+
+                <p>
+                    📧 Aayush@gmail.com
+                </p>
+
+                <p>
+                    📍 My hometown
+                </p>
+
+                <p>
+                    💡 Open to creative project ideas
+                </p>
+
+            </div>
+
+
+            <form>
+
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h2>Aayush.dev</h2>
+
+        <p>
+            Turning ideas into reality.
+        </p>
+
+        <p>
+            Made with ❤️ using HTML & CSS
+        </p>
+
+        <p>
+            ©️ 2026 All Rights Reserved
+        </p>
+
+        <a href="#home">
+            Back to Top ↑
+        </a>
+
+    </footer>
+
+
+</body>
+
+</html>
